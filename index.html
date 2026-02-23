@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToDo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="app-bar">
+        <div class="app-bar-top">
+            <button id="btnMenu" class="icon-btn" aria-label="Menu">☰</button>
+            <h1 class="app-title">ToDo</h1>
+            <div class="app-bar-actions">
+                <button id="btnSearch" class="icon-btn" aria-label="Search">🔍</button>
+                <button id="btnSettings" class="icon-btn" aria-label="Settings">⚙️</button>
+            </div>
+        </div>
+        <nav class="app-tabs" role="tablist" aria-label="Task Filter">
+            <button class="tab is-active" data-filter="all" role="tab" aria-selected="true" tabindex="0">All</button>
+            <button class="tab" data-filter="active" role="tab" aria-selected="false" tabindex="-1">Active</button>
+            <button class="tab" data-filter="done" role="tab" aria-selected="false" tabindex="-1">Done</button>
+        </nav>
+    </header>
+
+    <main class="app">
+        <header class="app-header">
+            <h1 class="app-title">ToDo</h1>
+            <p class="app-subtitle" id="appSubtitle">追加・完了・削除（まずは最小構成）</p>
+        </header>
+
+        <section class="card">
+            <form id="todoForm" class="todo-form" autocomplete="off">
+                <input id="todoInput" class="todo-input" type="text" placeholder="やることを入力して Enter" />
+                <select id="prioritySelect" class="select-sm">
+                    <option value="low">低い</option>
+                    <option value="medium" selected>普通</option>
+                    <option value="high">高い</option>
+                </select>
+                <input id="dueInput" class="select-sm" type="date" />
+                <button class="btn" type="submit">追加</button>
+            </form>
+
+            <div class="toolbar">
+                <div class="filters" role="tablist" aria-label="Filter">
+                    <button class="filter is-active" data-filter="all" type="button">All</button>
+                    <button class="filter" data-filter="active" type="button">Active</button>
+                    <button class="filter" data-filter="done" type="button">Done</button>
+                </div>
+
+                <div class="count">
+                    残り：<span id="leftCount">0</span>
+                    <button id="clearDoneBtn" class="btn-ghost" type="button">Clear done</button>
+                    <button id="langBtn" class="btn-ghost" type="button" aria-label="Toggle language">JA</button>
+                </div>
+            </div>
+
+            <div class="toolbar-advanced">
+                <select id="projectSelect" class="select-sm">
+                    <option value="all">すべて</option>
+                    <option value="inbox">インボックス</option>
+                    <option value="work">仕事</option>
+                    <option value="personal">私用</option>
+                </select>
+                <input id="searchInput" class="search-input" type="text" placeholder="Search tasks..." />
+                <select id="sortSelect" class="select-sm">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="dueSoon">Due Soon</option>
+                    <option value="doneLast">Done Last</option>
+                </select>
+            </div>
+
+            <ul id="todoList" class="todo-list" aria-label="Todo list"></ul>
+        </section>
+
+        <footer class="app-footer">
+            <small>v0: DOM & Events</small>
+        </footer>
+    </main>
+
+    <button id="fab" class="fab" aria-label="Add Task">+</button>
+
+    <!-- Side Drawer (Projects) -->
+    <div id="drawerOverlay" class="overlay hidden"></div>
+    <nav id="sideDrawer" class="side-drawer hidden">
+        <div class="drawer-header">
+            <h2 class="drawer-title">Menu</h2>
+            <button id="btnDrawerClose" class="icon-btn" aria-label="Close menu">×</button>
+        </div>
+        <div class="drawer-section">
+            <h3 class="section-title">Projects</h3>
+            <ul id="projectList" class="drawer-list">
+                <!-- Generated in JS -->
+            </ul>
+            <button id="btnAddProject" class="btn-ghost" style="margin-top: 12px; width: 100%; text-align: left;">+ New
+                Project</button>
+        </div>
+    </nav>
+
+    <!-- Bottom Sheet (Settings) -->
+    <div id="sheetOverlay" class="overlay hidden"></div>
+    <div id="bottomSheet" class="bottom-sheet hidden">
+        <div class="sheet-header">
+            <div class="sheet-handle"></div>
+            <button id="btnSheetClose" class="icon-btn" aria-label="Close settings">×</button>
+        </div>
+        <div class="sheet-content">
+            <h3>Settings</h3>
+            <p>UI Customization and App Settings (Placeholder)</p>
+            <div class="settings-list">
+                <div class="settings-item">
+                    <span>Dark Mode</span>
+                    <input type="checkbox" checked disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="undoToast" class="toast hidden">
+        <span id="toastMsg">Action completed</span>
+        <button id="undoBtn" class="btn-undo">Undo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
